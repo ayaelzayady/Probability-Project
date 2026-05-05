@@ -1,0 +1,114 @@
+// See https://aka.ms/new-console-template for more information
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // The data
+        double[] data = { 115, 182, 191, 31, 196, 1099, 5, 172, 10, 179, 83, 21, 20, 21, 186, 177, 195, 193, 188, 199, 62, 109, 105, 183, 110 };
+        int n = data.Length;
+
+        // 1.  Arranging data
+        for (int i = 0; i < n - 1; i++)
+        {
+            for (int j = 0; j < n - i - 1; j++)
+            {
+                if (data[j] > data[j + 1])
+                {
+                    double temp = data[j];
+                    data[j] = data[j + 1];
+                    data[j + 1] = temp;
+                }
+            }
+        }
+
+        // 2. To calculate the (Mean)
+         double sum = 0;
+        foreach (double X in data) { sum += X; }
+        double mean = sum / n;
+       //3. To calculate the ( Mode )
+        double mode = data[0];
+        int mostRepeated = 0;
+      
+        for (int i = 0; i < n; i++)
+        {
+            int count = 0;
+            for (int j = 0; j < n; j++)
+            {
+                if (data[j] == data[i]) count++;
+            }
+            if (count > mostRepeated)
+            {
+                mostRepeated = count;
+                mode = data[i];
+            }
+        }
+
+        // 4.To calculate the Median (Median = P50 = Second Quartile)
+        double median;
+        if (n % 2 != 0)
+        {
+            median = data[n / 2];
+        }
+        else
+        {
+            median = (data[(n / 2)-1] + data[n / 2])  / 2;
+        }
+       // 5. To calculate the ( P20 )
+        int indexP20 = (int)(0.20 * n);
+        double p20 =data[indexP20-1];
+        // 6. To calculate the (Third Quartile)
+        int indexQ3 = (int)(0.75 * n);
+        double q3 = data[indexQ3];
+        // 7. To calculate the  (Range)
+        double range = data[n - 1] - data[0];
+
+        // 8 .To calculate the ( Variance ) 
+        double varSum = 0;
+        foreach (double num in data)
+        {
+            double d = num - mean;
+            varSum += (d * d);
+        }
+        double variance = varSum /( n -1);
+        
+        // 9. To calculate the (Standard Deviation )
+         double stdDev = variance / 2;
+        for (int i = 0; i < 10; i++) 
+        { stdDev = (stdDev + (variance / stdDev)) / 2; }
+        // 10.  To calculate the ( Interquartile Range )
+        int indexQ1 = (int)(0.25 * n);
+        double q1 = data[indexQ1]; 
+        double iqr = q3 - q1 ;  
+
+        // 11. To calculate the (Summation of Deviations)
+        double sumDev = 0;
+        foreach (double val in data) { sumDev += (val - mean); }
+
+        // 12. To Print the results 
+        Console.WriteLine("Mean: " + mean);
+        Console.WriteLine("Mode: " + mode);
+        Console.WriteLine("Median: " + median);
+        Console.WriteLine("Variance: " + variance);
+        Console.WriteLine("P20: " + p20 );
+        Console.WriteLine("P50: "+ median);
+        Console.WriteLine("Third Quartile: "+ q3);
+        Console.WriteLine("Second Quartile: "+ median);
+        Console.WriteLine("Range: "+ range);
+        Console.WriteLine("Interquartile Range: " + iqr);
+        Console.WriteLine("Standard Deviation: " + stdDev);
+        Console.WriteLine("Summation of Deviations: " + sumDev);
+
+        // الجزء الثاني: Outliers
+        Console.WriteLine("\n--- Outliers Check ---");
+        double lower = q1 - 1.5 * iqr;
+        double upper = q3 + 1.5 * iqr;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (data[i] < lower || data[i] > upper)
+                Console.WriteLine("Outlier found: " + data[i]);
+        }
+    }
+}
